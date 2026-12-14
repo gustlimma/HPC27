@@ -60,7 +60,7 @@ $$('.qform').forEach(form=>{
     if(s<2)return go(s+1);
     const f=new FormData(form);
     const body=`Hi HPC Construction,\n\nI'd like a free estimate.\nService: ${f.get('service')}\nLocation: ${f.get('place')}\nName: ${f.get('name')}\nPhone: ${f.get('phone')}`;
-    location.href='mailto:contact@hpcconstructionct.com?subject='+encodeURIComponent('Free estimate request')+'&body='+encodeURIComponent(body);
+    location.href='mailto:hpconstruction.contact@gmail.com?subject='+encodeURIComponent('Free estimate request')+'&body='+encodeURIComponent(body);
   };
 });
 // Galeria e vídeos: 9 por página, com paginação (1, 2, 3...)

@@ -282,3 +282,63 @@ img,iframe{max-width:100%}
 .to-top.show{opacity:1;visibility:visible;transform:none}
 .to-top:hover{background:var(--ord)}
 @media(max-width:860px){.to-top{bottom:84px;right:16px}}
+
+/* Botão flutuante WhatsApp (abaixo do botão de topo) */
+.wa-btn{position:fixed;right:24px;bottom:24px;z-index:71;display:flex;align-items:center;gap:.55rem;background:#25D366;color:#fff;padding:.8rem 1.2rem;border-radius:999px;font:800 .9rem var(--sans);letter-spacing:.03em;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .2s,background .2s;animation:waPulse 2.4s ease-out infinite}
+.wa-btn:hover{background:#1EBE5A;transform:translateY(-2px)}
+@keyframes waPulse{0%{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 0 rgba(37,211,102,0)}}
+.to-top{bottom:90px;right:30px}
+@media(max-width:860px){.wa-btn{bottom:84px;right:14px;padding:.7rem 1rem;font-size:.82rem}.to-top{bottom:146px;right:20px}}
+
+/* Botão Call now (abre o discador no celular) */
+.btn--call{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--or);border-color:#fff}
+.btn--call:hover{background:var(--or);border-color:var(--or);color:#fff}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:.6rem}
+.logo img{height:58px;width:auto;display:block}
+.logo .logo__txt{font:inherit;color:inherit}
+.logo .logo__txt span{margin-left:.3rem}
+.logo--footer img{height:110px}
+@media(max-width:420px){.logo img{height:46px}}
+
+/* ===== Barra centralizada + logo logo abaixo dela ===== */
+.bar{justify-content:center}
+.hero{position:relative;padding:150px 0 110px}
+.logo-hang{position:absolute;top:92px;left:82.5%;transform:translateX(-50%);z-index:5;display:block}
+.logo-hang img{height:180px;width:auto;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.75))}
+@media(max-width:1180px){.bar{justify-content:flex-end}}
+@media(max-width:1100px){.hero{padding:300px 0 70px}.logo-hang{left:50%;top:84px}}
+@media(max-width:700px){
+  .hero{padding:250px 0 70px}
+  .logo-hang{top:80px}
+  .logo-hang img{height:144px}
+}
+
+/* ===== Rodapé 20% maior ===== */
+.footer{padding:60px 0 24px}
+@media(min-width:961px){
+  .footer .container{width:min(1368px,92%)}
+  .fgrid{grid-template-columns:1.1fr 1fr 1fr 1.5fr;gap:2.4rem}
+}
+.fgrid h4{font-size:1.2rem;margin-bottom:.8rem}
+.fgrid a{font-size:1.14rem;margin-bottom:.5rem}
+.fgrid p{font-size:1.14rem}
+.copy{font-size:1.02rem;margin-top:2.4rem}
+.logo--footer img{height:132px}
+
+/* ===== Topo: texto à direita, logo grande à esquerda (sem formulário) ===== */
+.hero{--logo-h:clamp(200px,24vw,360px)}
+.logo-hang img{height:var(--logo-h)}
+@media(min-width:1101px){
+  .logo-hang{left:25%;top:92px}
+  .hero__grid{width:min(680px,52%);margin:0 max(4%,calc((100% - 1140px)/2)) 0 auto;grid-template-columns:1fr}
+}
+@media(max-width:1100px){
+  .hero{--logo-h:clamp(150px,36vw,288px);padding:calc(var(--logo-h) + 108px) 0 70px}
+  .logo-hang{left:50%;top:84px}
+}
+@media(max-width:700px){
+  .hero{padding:calc(var(--logo-h) + 104px) 0 70px}
+  .logo-hang{top:80px}
+}
