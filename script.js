@@ -20,16 +20,15 @@ addEventListener('scroll',()=>$('#header').classList.toggle('sc',scrollY>10),{pa
 
 // Services
 const services={
- painting:[['🎨','Interior painting','Clean, durable finishes for walls, ceilings and trim.'],['🏠','Exterior painting','Protect siding and trim from sun, rain and snow.'],['🗄️','Cabinet painting','Refresh kitchen and bath cabinets without a full remodel.'],['🧱','Drywall & sheetrock repair','Patch holes, cracks and damage before painting.'],['🪵','Deck painting','Seal and color your deck so it lasts longer.'],['🏡','House painting','Complete residential and commercial painting.']],
- roofing:[['🛠️','Roof repairs','Fix leaks and damaged areas before they spread.'],['🏠','Roof replacement','A full new roof built for safety and durability.'],['📐','New roof installation','Proper installation for new construction and additions.']],
- carpentry:[['🪚','Interior carpentry','Trim, framing and repairs that support your project.'],['🔨','Exterior carpentry','Fix rotted boards and siding before painting.']],
- extras:[['💦','Power washing','Remove dirt, mold and mildew from siding, decks and walkways.'],['🧹','House cleaning','Get your property clean and ready after the work is done.']]
+ interior:[['🎨','Interior painting','Clean, durable finishes for walls, ceilings and trim.'],['🗄️','Cabinet painting','Refresh kitchen and bath cabinets without a full remodel.'],['🧱','Drywall & sheetrock repair','Patch holes, cracks and damage before painting.']],
+ exterior:[['🏠','Exterior painting','Protect siding and trim from sun, rain and snow.'],['🏡','House painting','Complete residential and commercial painting.'],['🪵','Deck painting','Seal and color your deck so it lasts longer.'],['💦','Power washing','Remove dirt, mold and mildew before painting.']],
+ more:[['🛠️','Roofing','Repairs, replacement and new roof installation.'],['🪚','Carpentry','Interior and exterior carpentry and repairs.'],['🧹','House cleaning','Get your property clean after the work is done.']]
 };
 function showTab(t){
   $('#cards').innerHTML=services[t].map(([i,h,p])=>`<article class="card"><i>${i}</i><h3>${h}</h3><p>${p}</p><a href="#contact">Get a free quote</a></article>`).join('');
   $$('.tab').forEach(b=>b.classList.toggle('is-active',b.dataset.tab===t));
 }
-$$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));showTab('painting');
+$$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));showTab('interior');
 
 // Current season (Connecticut)
 const month=new Date().getMonth()+1;
@@ -64,4 +63,62 @@ $$('.qform').forEach(form=>{
     location.href='mailto:contact@hpcconstructionct.com?subject='+encodeURIComponent('Free estimate request')+'&body='+encodeURIComponent(body);
   };
 });
+// Galeria e vídeos: 9 por página, com paginação (1, 2, 3...)
+const PER_PAGE=9;
+function paged(gridEl,pagerEl,make,probe,emptyMsg,max){
+  const items=[];let page=1;
+  const pages=()=>Math.ceil(items.length/PER_PAGE);
+  function renderPager(){
+    pagerEl.innerHTML='';
+    if(pages()<2)return;
+    const btn=(label,p,aria,on)=>{const b=document.createElement('button');b.type='button';b.className='pg'+(on?' on':'');b.textContent=label;b.setAttribute('aria-label',aria);
+      if(on)b.setAttribute('aria-current','page');b.onclick=()=>go(p,true);pagerEl.appendChild(b);};
+    if(page>1)btn('‹',page-1,'Previous page');
+    for(let p=1;p<=pages();p++)btn(p,p,'Page '+p,p===page);
+    if(page<pages())btn('›',page+1,'Next page');
+  }
+  function go(p,scroll){
+    page=Math.max(1,Math.min(p,pages()));
+    gridEl.innerHTML='';
+    items.slice((page-1)*PER_PAGE,page*PER_PAGE).forEach(src=>gridEl.appendChild(make(src)));
+    renderPager();
+    if(scroll)gridEl.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function finish(){if(!items.length)gridEl.innerHTML='<p class="empty">'+emptyMsg+'</p>';}
+  function next(i){
+    if(i>max)return finish();
+    probe(i,src=>{
+      items.push(src);
+      if(items.length<=PER_PAGE&&page===1)gridEl.appendChild(make(src));
+      renderPager();
+      next(i+1);
+    },finish);
+  }
+  next(1);
+}
+
+// Galeria: IMG/galeria/galeria1.jpg, galeria2.jpg ...
+const lb=$('#lightbox'),lbImg=$('img',lb);
+lb.onclick=()=>{lb.hidden=true;lbImg.src='';};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lb.click();});
+paged($('#galleryGrid'),$('#galleryPager'),
+  src=>{const b=document.createElement('button');b.className='g-item';b.setAttribute('aria-label','Enlarge photo');
+    const im=new Image();im.src=src;im.alt='Painting project photo';im.loading='lazy';b.appendChild(im);
+    b.onclick=()=>{lbImg.src=src;lb.hidden=false;};return b;},
+  (i,ok,fail)=>{const src='IMG/galeria/galeria'+i+'.jpg',im=new Image();im.onload=()=>ok(src);im.onerror=fail;im.src=src;},
+  'Project photos coming soon.',90);
+
+// Vídeos: IMG/VIDEO/video1.mp4, video2.mp4 ...
+paged($('#videoGrid'),$('#videoPager'),
+  src=>{const f=document.createElement('figure');f.className='v-item';
+    const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=src;f.appendChild(v);return f;},
+  (i,ok,fail)=>{const src='IMG/VIDEO/video'+i+'.mp4',v=document.createElement('video');v.preload='metadata';
+    v.onloadedmetadata=()=>{v.onerror=null;v.removeAttribute('src');v.load();ok(src);};v.onerror=fail;v.src=src;},
+  'Project videos coming soon.',45);
+
+// Botão voltar ao topo
+const toTop=$('#toTop');
+addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>500),{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
 $('#year').textContent=new Date().getFullYear();
